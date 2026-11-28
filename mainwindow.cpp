@@ -91,6 +91,8 @@ MainWindow::MainWindow(QWidget *parent)
     layout->addWidget(copyBtn);
 
     setCentralWidget(central);
+    setWindowTitle("MD Blockquote Prefixer");
+    resize(800, 600);
 
     connect(inputEditor, &QPlainTextEdit::textChanged, this, &MainWindow::onPrefix);
     connect(copyBtn, &QPushButton::clicked, this, &MainWindow::onCopyClicked);

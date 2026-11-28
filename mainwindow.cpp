@@ -1,5 +1,4 @@
 #include "mainwindow.h"
-#include "ui_mainwindow.h"
 
 #include <QVBoxLayout>
 #include <QClipboard>
@@ -66,10 +65,7 @@ void MainWindow::onCopyClicked() {
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
 {
-    ui->setupUi(this);
-
     auto *central = new QWidget(this);
     auto *layout = new QVBoxLayout(central);
 
@@ -100,7 +96,3 @@ MainWindow::MainWindow(QWidget *parent)
     connect(copyBtn, &QPushButton::clicked, this, &MainWindow::onCopyClicked);
 }
 
-MainWindow::~MainWindow()
-{
-    delete ui;
-}

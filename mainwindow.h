@@ -18,15 +18,12 @@ class MainWindow : public QMainWindow
 
 public:
     explicit MainWindow(QWidget *parent = nullptr);
-    ~MainWindow() override;
 
 private slots:
     void onPrefix();
     void onCopyClicked();
 
 private:
-    Ui::MainWindow *ui;
-
     QLabel *titleLabel;
 
     QPlainTextEdit *inputEditor;

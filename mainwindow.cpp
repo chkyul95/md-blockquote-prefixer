@@ -30,6 +30,11 @@ QString prependToEachLine(const QString& input, const QString& prefix) {
         }
 
         out += prefix;
+
+        if (contentEnd > start) {
+            out += QLatin1Char(' ');
+        }
+
         out += view.mid(start, contentEnd - start);
 
         if (nlPos == -1) {

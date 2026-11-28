@@ -13,11 +13,11 @@ MainWindow::MainWindow(QWidget *parent)
     auto *central = new QWidget(this);
     auto *layout = new QVBoxLayout(central);
 
-    auto *inputEditor = new QPlainTextEdit(this);
+    inputEditor = new QPlainTextEdit(this);
     inputEditor->setPlaceholderText("Enter text");
     inputEditor->setLineWrapMode(QPlainTextEdit::WidgetWidth);
 
-    auto *outputView = new QPlainTextEdit(this);
+    outputView = new QPlainTextEdit(this);
     outputView->setReadOnly(true);
     outputView->setPlaceholderText("Result will be shown here");
 

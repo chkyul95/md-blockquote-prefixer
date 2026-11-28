@@ -19,6 +19,9 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
 
+private slots:
+    void onPrefixClicked();
+
 private:
     Ui::MainWindow *ui;
 

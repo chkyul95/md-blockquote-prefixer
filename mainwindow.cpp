@@ -3,6 +3,43 @@
 
 #include <QVBoxLayout>
 #include <QLayout>
+#include <QString>
+#include <QStringView>
+
+QString prependToEachLine(const QString& input, const QString& prefix) {
+    QString out;
+
+    qsizetype start = 0;
+    while (start <= input.size()) {
+        qsizetype nlPos = input.indexOf(QLatin1Char('\n'), start);
+        qsizetype end = (nlPos == -1) ? input.size() : nlPos;
+
+        qsizetype contentEnd = end;
+        if (contentEnd > start && input.at(contentEnd - 1) == QLatin1Char('\r')) {
+            --contentEnd;
+        }
+
+        out += prefix;
+        out += QStringView(input).mid(start, contentEnd - start);
+
+        if (nlPos == -1) {
+            break;
+        }
+        out += QLatin1Char('\n');
+        start = nlPos + 1;
+    }
+
+    return out;
+}
+
+void MainWindow::onPrefixClicked() {
+    const QString inText =inputEditor->toPlainText();
+    if (inText.isEmpty()) {
+        return;
+    }
+
+    outputView->setPlainText(prependToEachLine(inText, ">"));
+}
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -28,6 +65,8 @@ MainWindow::MainWindow(QWidget *parent)
     layout->addWidget(outputView);
 
     setCentralWidget(central);
+
+    connect(prefixBtn, &QPushButton::clicked, this, &MainWindow::onPrefixClicked);
 }
 
 MainWindow::~MainWindow()

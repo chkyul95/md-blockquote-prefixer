@@ -45,6 +45,7 @@ QString prependToEachLine(const QString& input, const QString& prefix) {
 void MainWindow::onPrefixClicked() {
     const QString inText =inputEditor->toPlainText();
     if (inText.isEmpty()) {
+        outputView->clear();
         return;
     }
 

@@ -8,20 +8,29 @@
 #include <QStringView>
 
 QString prependToEachLine(const QString& input, const QString& prefix) {
+    QStringView view(input);
+    while (!view.isEmpty() && (view.back() == QLatin1Char('\n') || view.back() == QLatin1Char('\r'))) {
+        view.chop(1);
+    }
+
+    if (view.isEmpty()) {
+        return {};
+    }
+
     QString out;
 
     qsizetype start = 0;
-    while (start <= input.size()) {
-        qsizetype nlPos = input.indexOf(QLatin1Char('\n'), start);
-        qsizetype end = (nlPos == -1) ? input.size() : nlPos;
+    while (start <= view.size()) {
+        qsizetype nlPos = view.indexOf(QLatin1Char('\n'), start);
+        qsizetype end = (nlPos == -1) ? view.size() : nlPos;
 
         qsizetype contentEnd = end;
-        if (contentEnd > start && input.at(contentEnd - 1) == QLatin1Char('\r')) {
+        if (contentEnd > start && view.at(contentEnd - 1) == QLatin1Char('\r')) {
             --contentEnd;
         }
 
         out += prefix;
-        out += QStringView(input).mid(start, contentEnd - start);
+        out += view.mid(start, contentEnd - start);
 
         if (nlPos == -1) {
             break;

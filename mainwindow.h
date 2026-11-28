@@ -21,7 +21,7 @@ public:
     ~MainWindow() override;
 
 private slots:
-    void onPrefixClicked();
+    void onPrefix();
 
 private:
     Ui::MainWindow *ui;
@@ -30,7 +30,5 @@ private:
 
     QPlainTextEdit *inputEditor;
     QPlainTextEdit *outputView;
-
-    QPushButton *prefixBtn;
 };
 #endif // MAINWINDOW_H

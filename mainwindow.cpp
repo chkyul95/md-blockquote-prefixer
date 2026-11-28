@@ -47,7 +47,7 @@ QString prependToEachLine(const QString& input, const QString& prefix) {
     return out;
 }
 
-void MainWindow::onPrefixClicked() {
+void MainWindow::onPrefix() {
     const QString inText =inputEditor->toPlainText();
     if (inText.isEmpty()) {
         outputView->clear();
@@ -80,16 +80,13 @@ MainWindow::MainWindow(QWidget *parent)
     outputView->setReadOnly(true);
     outputView->setPlaceholderText("Result will be shown here");
 
-    prefixBtn = new QPushButton("Prefix", this);
-
     layout->addWidget(titleLabel);
     layout->addWidget(inputEditor);
-    layout->addWidget(prefixBtn);
     layout->addWidget(outputView);
 
     setCentralWidget(central);
 
-    connect(prefixBtn, &QPushButton::clicked, this, &MainWindow::onPrefixClicked);
+    connect(inputEditor, &QPlainTextEdit::textChanged, this, &MainWindow::onPrefix);
 }
 
 MainWindow::~MainWindow()

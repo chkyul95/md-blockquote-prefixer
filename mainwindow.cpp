@@ -2,6 +2,8 @@
 #include "ui_mainwindow.h"
 
 #include <QVBoxLayout>
+#include <QClipboard>
+#include <QGuiApplication>
 #include <QFont>
 #include <QLayout>
 #include <QString>
@@ -57,6 +59,11 @@ void MainWindow::onPrefix() {
     outputView->setPlainText(prependToEachLine(inText, ">"));
 }
 
+void MainWindow::onCopyClicked() {
+    QClipboard *clipboard = QGuiApplication::clipboard();
+    clipboard->setText(outputView->toPlainText(), QClipboard::Clipboard);
+}
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -80,13 +87,17 @@ MainWindow::MainWindow(QWidget *parent)
     outputView->setReadOnly(true);
     outputView->setPlaceholderText("Result will be shown here");
 
+    copyBtn = new QPushButton("Copy", this);
+
     layout->addWidget(titleLabel);
     layout->addWidget(inputEditor);
     layout->addWidget(outputView);
+    layout->addWidget(copyBtn);
 
     setCentralWidget(central);
 
     connect(inputEditor, &QPlainTextEdit::textChanged, this, &MainWindow::onPrefix);
+    connect(copyBtn, &QPushButton::clicked, this, &MainWindow::onCopyClicked);
 }
 
 MainWindow::~MainWindow()

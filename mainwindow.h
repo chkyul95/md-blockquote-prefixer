@@ -22,6 +22,7 @@ public:
 
 private slots:
     void onPrefix();
+    void onCopyClicked();
 
 private:
     Ui::MainWindow *ui;
@@ -30,5 +31,7 @@ private:
 
     QPlainTextEdit *inputEditor;
     QPlainTextEdit *outputView;
+
+    QPushButton *copyBtn;
 };
 #endif // MAINWINDOW_H

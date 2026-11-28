@@ -21,7 +21,10 @@ MainWindow::MainWindow(QWidget *parent)
     outputView->setReadOnly(true);
     outputView->setPlaceholderText("Result will be shown here");
 
+    prefixBtn = new QPushButton("Prefix", this);
+
     layout->addWidget(inputEditor);
+    layout->addWidget(prefixBtn);
     layout->addWidget(outputView);
 
     setCentralWidget(central);

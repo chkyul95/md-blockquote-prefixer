@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include <QPlainTextEdit>
+#include <QPushButton>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -23,5 +24,7 @@ private:
 
     QPlainTextEdit *inputEditor;
     QPlainTextEdit *outputView;
+
+    QPushButton *prefixBtn;
 };
 #endif // MAINWINDOW_H

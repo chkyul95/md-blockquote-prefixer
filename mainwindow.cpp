@@ -17,7 +17,13 @@ MainWindow::MainWindow(QWidget *parent)
     inputEditor->setPlaceholderText("Enter text");
     inputEditor->setLineWrapMode(QPlainTextEdit::WidgetWidth);
 
+    auto *outputView = new QPlainTextEdit(this);
+    outputView->setReadOnly(true);
+    outputView->setPlaceholderText("Result will be shown here");
+
     layout->addWidget(inputEditor);
+    layout->addWidget(outputView);
+
     setCentralWidget(central);
 }
 

@@ -22,5 +22,6 @@ private:
     Ui::MainWindow *ui;
 
     QPlainTextEdit *inputEditor;
+    QPlainTextEdit *outputView;
 };
 #endif // MAINWINDOW_H

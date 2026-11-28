@@ -1,6 +1,7 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include <QLabel>
 #include <QMainWindow>
 #include <QPlainTextEdit>
 #include <QPushButton>
@@ -24,6 +25,8 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
+
+    QLabel *titleLabel;
 
     QPlainTextEdit *inputEditor;
     QPlainTextEdit *outputView;

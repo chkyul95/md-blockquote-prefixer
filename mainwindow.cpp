@@ -50,6 +50,12 @@ MainWindow::MainWindow(QWidget *parent)
     auto *central = new QWidget(this);
     auto *layout = new QVBoxLayout(central);
 
+    titleLabel = new QLabel("MD Blockquote Prefixer", this);
+    QFont titleFont = titleLabel->font();
+    titleFont.setPointSize(18);
+    titleFont.setBold(true);
+    titleLabel->setFont(titleFont);
+
     inputEditor = new QPlainTextEdit(this);
     inputEditor->setPlaceholderText("Enter text");
     inputEditor->setLineWrapMode(QPlainTextEdit::WidgetWidth);
@@ -60,6 +66,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     prefixBtn = new QPushButton("Prefix", this);
 
+    layout->addWidget(titleLabel);
     layout->addWidget(inputEditor);
     layout->addWidget(prefixBtn);
     layout->addWidget(outputView);

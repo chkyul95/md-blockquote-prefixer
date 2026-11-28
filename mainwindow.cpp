@@ -2,6 +2,7 @@
 #include "ui_mainwindow.h"
 
 #include <QVBoxLayout>
+#include <QFont>
 #include <QLayout>
 #include <QString>
 #include <QStringView>
